@@ -1,8 +1,8 @@
 
-/* ==============================
-   DNYANESH BARHATE - PORTFOLIO
+/* =====================================
+   DNYANESH BARHATE - DEVELOPER PORTFOLIO
    Premium Dark Theme
-================================ */
+===================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
@@ -14,6 +14,8 @@
     --text: #b7c1cc;
     --border: #24313b;
 }
+
+/* Global Styling */
 
 * {
     margin: 0;
@@ -29,7 +31,7 @@ body {
     line-height: 1.7;
 }
 
-/* Navigation */
+/* Navigation Bar */
 
 header {
     width: 100%;
@@ -71,7 +73,8 @@ header {
     transition: 0.3s;
 }
 
-.navbar ul li a:hover {
+.navbar ul li a:hover,
+.navbar ul li a.active {
     color: var(--green);
 }
 
@@ -85,10 +88,12 @@ header {
     align-items: center;
     text-align: center;
     padding: 100px 25px;
-    background:
-        radial-gradient(ellipse at center,
+
+    background: radial-gradient(
+        ellipse at center,
         rgba(0, 230, 160, 0.10),
-        transparent 65%);
+        transparent 65%
+    );
 }
 
 .welcome {
@@ -266,6 +271,25 @@ footer {
     font-size: 13px;
 }
 
+/* Scroll Reveal Animation */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Active Navigation Highlight */
+
+.navbar ul li a.active {
+    color: var(--green);
+}
+
 /* Mobile Responsive Design */
 
 @media (max-width: 768px) {
@@ -304,11 +328,29 @@ footer {
 }
 
 @media (max-width: 380px) {
+
     .navbar ul {
         gap: 10px;
     }
 
     .skills {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Accessibility: Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
 }
