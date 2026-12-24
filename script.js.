@@ -1,0 +1,94 @@
+
+// =====================================
+// DNYANESH BARHATE - PORTFOLIO JAVASCRIPT
+// =====================================
+
+// 1. Dynamic Footer Year
+const footer = document.querySelector("footer p");
+
+if (footer) {
+    footer.textContent =
+        `© ${new Date().getFullYear()} Dnyanesh Barhate | All Rights Reserved`;
+}
+
+
+// 2. Smooth Navigation
+const navLinks = document.querySelectorAll(".navbar ul li a");
+
+navLinks.forEach(link => {
+    link.addEventListener("click", function (event) {
+
+        const targetId = this.getAttribute("href");
+
+        if (targetId && targetId.startsWith("#")) {
+            const targetSection = document.querySelector(targetId);
+
+            if (targetSection) {
+                event.preventDefault();
+
+                targetSection.scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
+        }
+    });
+});
+
+
+// 3. Active Navigation Highlight
+const sections = document.querySelectorAll("section[id]");
+
+window.addEventListener("scroll", function () {
+
+    let currentSection = "";
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+            currentSection = section.getAttribute("id");
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === `#${currentSection}`) {
+            link.classList.add("active");
+        }
+    });
+});
+
+
+// 4. Reveal Sections on Scroll
+const revealElements = document.querySelectorAll(
+    "#about, #skills, #projects, #contact"
+);
+
+const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+revealElements.forEach(element => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+});
+
+
+// 5. Welcome Message
+console.log("Welcome to Dnyanesh Barhate's Portfolio!");
+console.log("Aspiring Data Analyst | Python | SQL | Power BI");
