@@ -1,0 +1,314 @@
+
+/* ==============================
+   DNYANESH BARHATE - PORTFOLIO
+   Premium Dark Theme
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d12;
+    --card: #111a22;
+    --green: #00e6a0;
+    --white: #ffffff;
+    --text: #b7c1cc;
+    --border: #24313b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+/* Navigation */
+
+header {
+    width: 100%;
+    background: rgba(8, 13, 18, 0.95);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.navbar h2 span {
+    color: var(--green);
+}
+
+.navbar ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: var(--green);
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 25px;
+    background:
+        radial-gradient(ellipse at center,
+        rgba(0, 230, 160, 0.10),
+        transparent 65%);
+}
+
+.welcome {
+    color: var(--green);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero h2 {
+    font-size: 26px;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.hero p:not(.welcome) {
+    color: var(--text);
+    max-width: 650px;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: #07120e;
+    padding: 13px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 230, 160, 0.25);
+}
+
+/* Common Sections */
+
+section:not(.hero) {
+    max-width: 1150px;
+    margin: auto;
+    padding: 85px 30px;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    background: var(--green);
+    margin: 12px auto;
+}
+
+/* About Section */
+
+#about p {
+    max-width: 800px;
+    margin: auto;
+    color: var(--text);
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Skills Section */
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.skills div {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 22px 12px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.skills div:hover {
+    border-color: var(--green);
+    color: var(--green);
+    transform: translateY(-6px);
+}
+
+/* Projects Section */
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.project:hover {
+    border-color: var(--green);
+    transform: translateY(-6px);
+}
+
+.project h3 {
+    color: var(--green);
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.project p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* Contact Section */
+
+#contact {
+    text-align: center;
+}
+
+#contact p {
+    color: var(--text);
+    margin-bottom: 25px;
+}
+
+#contact a {
+    display: inline-block;
+    margin: 8px;
+    padding: 10px 25px;
+    border: 1px solid var(--green);
+    color: var(--green);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+#contact a:hover {
+    background: var(--green);
+    color: var(--bg);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .navbar ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar ul li a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .skills {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    section:not(.hero) {
+        padding: 60px 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .navbar ul {
+        gap: 10px;
+    }
+
+    .skills {
+        grid-template-columns: 1fr;
+    }
+}
